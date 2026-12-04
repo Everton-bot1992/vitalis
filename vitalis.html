@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Vitalis</title>
+<style>
+:root{--bg:#f7f5f0;--panel:#fff;--ink:#1d2421;--muted:#6b736f;--accent:#2f7d62;--line:#e4e1d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121614;--panel:#1b211e;--ink:#eef2ef;--muted:#9aa5a0;--accent:#5fbf9a;--line:#2a322e}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+nav{width:220px;background:var(--panel);border-right:1px solid var(--line);padding:24px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:20px}
+nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;color:var(--muted);font-size:15px}
+nav button.on,nav button:hover{background:var(--accent);color:#fff}
+main{flex:1;padding:28px 24px;max-width:760px}
+h1{font-size:24px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.card p{margin:0;line-height:1.6}
+.aviso{font-size:13px;color:var(--muted);margin-top:24px;line-height:1.5}
+@media (max-width:700px){body{flex-direction:column}nav{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{width:100%;margin:0 0 6px}nav button{padding:8px 10px;font-size:14px}main{padding:20px 16px}}
+</style></head><body>
+<nav>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2f7d62"/><path d="M8 11 L16 23 L24 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="8" r="2" fill="#fff"/></svg>Vitalis</div>
+<button data-s="treino" class="on">Treino</button>
+<button data-s="alongar">Alongamento</button>
+<button data-s="receitas">Receitas</button>
+<button data-s="doces">Confeitaria</button>
+</nav>
+<main id="m"></main>
+<script>
+const S={
+treino:{t:"Musculação",s:"Base de treino para iniciantes, 3 dias por semana",c:[["Dia A: peito, ombro e tríceps","Supino reto com halteres 3x8-12 · Desenvolvimento com halteres 3x8-12 · Tríceps na polia 3x10-12"],["Dia B: costas e bíceps","Puxada na frente 3x8-12 · Remada curvada 3x8-12 · Rosca direta 3x10-12"],["Dia C: pernas e abdômen","Agachamento livre ou goblet 3x8-12 · Stiff 3x10-12 · Prancha 3x30 s"]],n:"Descanse de 60 a 90 s entre as séries. Aumente a carga aos poucos e pare se sentir dor articular. Consulte um médico antes de começar, principalmente se tiver alguma condição de saúde."},
+alongar:{t:"Alongamento",s:"Rotina rápida, de 5 a 10 minutos",c:[["Posterior da coxa","Sentado, estique uma perna e incline o tronco até sentir leve tração. 30 s por lado."],["Peitoral","Apoie o antebraço na parede à altura do ombro e gire o corpo para o lado oposto. 30 s por lado."],["Quadríceps","Em pé, segure o pé atrás do corpo aproximando o calcanhar do glúteo. 30 s por lado."],["Lombar","Deitado de costas, leve os joelhos ao peito com as mãos. 30 s."]],n:"Alongue sem dor e sem prender a respiração. Movimentos suaves e constantes funcionam melhor."},
+receitas:{t:"Receitas",s:"Preparos simples do dia a dia",c:[["Omelete básica","2 ovos, uma pitada de sal e 1 colher de sopa de azeite. Bata os ovos, aqueça o azeite em frigideira antiaderente e cozinhe em fogo médio até firmar. Dobre e sirva."],["Frango grelhado","300 g de peito de frango, 1 colher de sopa de azeite, sal, pimenta e limão. Tempere, deixe descansar 10 min e grelhe em fogo médio por 5 a 6 min de cada lado, até cozinhar por completo."]],n:"Ajuste os temperos ao seu gosto. Se tiver alguma restrição alimentar, adapte os ingredientes."},
+doces:{t:"Confeitaria",s:"Receitas clássicas",c:[["Brigadeiro","1 lata de leite condensado, 1 colher de sopa de manteiga e 3 colheres de sopa de chocolate em pó. Cozinhe em fogo baixo, mexendo, até desgrudar do fundo da panela (cerca de 10 min). Deixe esfriar, enrole em bolinhas com manteiga nas mãos e passe granulado."],["Pão de queijo","500 g de polvilho doce, 250 ml de leite, 125 ml de óleo, 1 colher de chá de sal, 2 ovos e 200 g de queijo meia cura ralado. Ferva o leite com o óleo e o sal, despeje sobre o polvilho, deixe amornar, acrescente os ovos e o queijo e asse a 200 °C por cerca de 25 min."]],n:"As medidas podem variar conforme a marca dos ingredientes. Faça uma porção pequena antes de preparar uma quantidade grande."}
+};
+function r(k){const d=S[k];document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===k));
+document.getElementById("m").innerHTML=`<h1>${d.t}</h1><p class="sub">${d.s}</p>`+d.c.map(([a,b])=>`<div class="card"><h3>${a}</h3><p>${b}</p></div>`).join("")+`<p class="aviso">${d.n}</p>`}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>r(b.dataset.s));r("treino");
+</script></body></html>
